@@ -355,33 +355,4 @@
       }, { threshold: 0.12 });
       revealItems.forEach(item => revealObserver.observe(item));
     } else {
-      revealItems.forEach(item => item.classList.add("visible"));
-    }
-
-    // Reading progress bar
-    const progress = document.getElementById("topProgress");
-    function updateProgress() {
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
-      progress.style.width = percent + "%";
-    }
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    updateProgress();
-
-    // Small rotating role text
-    const roleText = document.getElementById("typedRole");
-    const roles = ["Aspiring Developer", "Technology Enthusiast", "Lifelong Learner"];
-    let roleIndex = 0;
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  setInterval(() => {
-    roleIndex = (roleIndex + 1) % roles.length;
-    roleText.textContent = roles[roleIndex];
-  }, 2200);
-}
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-</script>
-</body>
-</html>
- 
+      revealItems.forEach(item => item.
