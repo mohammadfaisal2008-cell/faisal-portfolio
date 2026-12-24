@@ -327,17 +327,16 @@
     const roleText = document.getElementById("typedRole");
     const roles = ["Aspiring Developer", "Technology Enthusiast", "Lifelong Learner"];
     let roleIndex = 0;
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
- 
-      setInterval(() => {
-        roleIndex = (roleIndex + 1) % roles.length;
-        roleText.textContent = roles[roleIndex];
-      }, 2200);
-    }
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  setInterval(() => {
+    roleIndex = (roleIndex + 1) % roles.length;
+    roleText.textContent = roles[roleIndex];
+  }, 2200);
+}
 
-    // Display current year
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
 </body>
 </html>
+
