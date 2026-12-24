@@ -1,628 +1,331 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
-<title>FAISAL | Beyond Limits</title>
-
-<style>
-:root {
-  --red: #ff2638;
-  --black: #090909;
-  --card: #151515;
-  --white: #ffffff;
-  --grey: #999999;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--black);
-  color: var(--white);
-  font-family: Arial, sans-serif;
-  line-height: 1.7;
-  overflow-x: hidden;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.container {
-  width: min(1100px, 90%);
-  margin: auto;
-}
-
-header {
-  position: fixed;
-  top: 0;
-  width: 100%;
-  z-index: 1000;
-  background: rgba(9,9,9,.92);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid #252525;
-}
-
-nav {
-  min-height: 72px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.logo {
-  font-size: 22px;
-  font-weight: 900;
-  letter-spacing: 2px;
-}
-
-.logo span {
-  color: var(--red);
-}
-
-.nav-links {
-  display: flex;
-  gap: 28px;
-  list-style: none;
-}
-
-.nav-links a {
-  color: #ccc;
-  font-size: 14px;
-  transition: .3s;
-}
-
-.nav-links a:hover {
-  color: var(--red);
-}
-
-.menu-btn {
-  display: none;
-  background: none;
-  color: white;
-  border: none;
-  font-size: 28px;
-  cursor: pointer;
-}
-
-section {
-  padding: 100px 0;
-  scroll-margin-top: 70px;
-}
-
-.hero {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 80% 40%,
-    rgba(255,38,56,.13), transparent 45%);
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-}
-
-.tag {
-  color: var(--red);
-  font-size: 13px;
-  letter-spacing: 4px;
-  font-weight: bold;
-}
-
-.hero h1 {
-  font-size: clamp(48px, 10vw, 100px);
-  line-height: 1.05;
-  margin: 20px 0;
-  font-weight: 900;
-}
-
-.hero h1 span {
-  color: var(--red);
-}
-
-.hero h2 {
-  font-size: clamp(18px, 3vw, 27px);
-  color: #bbb;
-  font-weight: 500;
-}
-
-.hero p {
-  color: var(--grey);
-  max-width: 550px;
-  margin: 20px 0 30px;
-}
-
-.buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.btn {
-  display: inline-block;
-  padding: 12px 25px;
-  border: 1px solid var(--red);
-  border-radius: 5px;
-  font-weight: bold;
-  transition: .3s;
-}
-
-.btn.primary {
-  background: var(--red);
-  color: white;
-}
-
-.btn:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 25px rgba(255,38,56,.25);
-}
-
-.section-title {
-  font-size: clamp(30px, 5vw, 43px);
-  margin-bottom: 12px;
-}
-
-.section-title span {
-  color: var(--red);
-}
-
-.subtitle {
-  color: var(--grey);
-  margin-bottom: 40px;
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1.2fr .8fr;
-  gap: 40px;
-  align-items: center;
-}
-
-.about-text {
-  color: #aaa;
-}
-
-.about-text p {
-  margin-bottom: 18px;
-}
-
-.about-card {
-  padding: 30px;
-  background: var(--card);
-  border-left: 3px solid var(--red);
-  border-radius: 8px;
-}
-
-.about-card h3 {
-  margin-bottom: 12px;
-}
-
-.about-card p {
-  color: var(--grey);
-  font-size: 14px;
-}
-
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.skill {
-  background: var(--card);
-  border: 1px solid #262626;
-  padding: 25px;
-  border-radius: 8px;
-  transition: .3s;
-}
-
-.skill:hover {
-  border-color: var(--red);
-  transform: translateY(-5px);
-}
-
-.skill h3 {
-  color: var(--red);
-  margin-bottom: 8px;
-}
-
-.skill p {
-  color: var(--grey);
-  font-size: 14px;
-}
-
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 22px;
-}
-
-.project {
-  padding: 28px;
-  background: var(--card);
-  border: 1px solid #252525;
-  border-radius: 9px;
-  transition: .3s;
-}
-
-.project:hover {
-  border-color: var(--red);
-  transform: translateY(-5px);
-}
-
-.project-number {
-  color: var(--red);
-  font-size: 14px;
-  letter-spacing: 3px;
-}
-
-.project h3 {
-  font-size: 22px;
-  margin: 12px 0;
-}
-
-.project p {
-  color: var(--grey);
-  font-size: 14px;
-}
-
-.project a {
-  display: inline-block;
-  margin-top: 20px;
-  color: var(--red);
-  font-weight: bold;
-}
-
-.journey {
-  background: #101010;
-}
-
-.journey-card {
-  border-left: 2px solid var(--red);
-  padding: 10px 25px;
-  margin: 20px 0;
-}
-
-.journey-card h3 {
-  color: var(--red);
-}
-
-.journey-card p {
-  color: var(--grey);
-}
-
-.contact-box {
-  background: linear-gradient(135deg, #191919, #100d0d);
-  border: 1px solid #302020;
-  border-radius: 12px;
-  padding: 45px 25px;
-  text-align: center;
-}
-
-.contact-box p {
-  color: var(--grey);
-  margin: 15px 0 25px;
-}
-
-footer {
-  padding: 25px 0;
-  text-align: center;
-  color: #777;
-  border-top: 1px solid #222;
-  font-size: 13px;
-}
-
-footer span {
-  color: var(--red);
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(25px);
-  transition: opacity .7s ease, transform .7s ease;
-}
-
-.reveal.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media(max-width: 700px) {
-  .menu-btn {
-    display: block;
-  }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 72px;
-    left: 0;
-    width: 100%;
-    padding: 25px;
-    background: #111;
-    flex-direction: column;
-    gap: 20px;
-    border-bottom: 1px solid #333;
-  }
-
-  .nav-links.active {
-    display: flex;
-  }
-
-  .about-grid,
-  .project-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .skills-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  section {
-    padding: 75px 0;
-  }
-
-  .hero {
-    min-height: 90vh;
-  }
-}
-
-@media(max-width: 380px) {
-  .skills-grid {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
-</head>
-
-<body>
-
-<header>
-  <nav class="container">
-    <a href="#home" class="logo">FAISAL<span>.</span></a>
-
-    <button class="menu-btn" id="menuBtn"
-      aria-label="Toggle navigation"
-      aria-expanded="false">☰</button>
-
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-</header>
-
-<main>
-
-<section class="hero" id="home">
-  <div class="container hero-content reveal show">
-    <div class="tag">WELCOME TO MY DIGITAL WORLD</div>
-
-    <h1>FAISAL<br><span>BEYOND LIMITS.</span></h1>
-
-    <h2>IT Student | Developer in Progress</h2>
-
-    <p>
-      Curious about technology. Passionate about learning.
-      Building my skills one line of code at a time.
-      This is my journey beyond limits.
-    </p>
-
-    <div class="buttons">
-      <a href="#projects" class="btn primary">Explore My Work ↗</a>
-      <a href="#contact" class="btn">Contact Me</a>
-    </div>
-  </div>
-</section>
-
-<section id="about">
-  <div class="container">
-    <div class="reveal">
-      <div class="tag">GET TO KNOW ME</div>
-      <h2 class="section-title">About <span>Me.</span></h2>
-      <p class="subtitle">A little introduction.</p>
-    </div>
-
-    <div class="about-grid reveal">
-      <div class="about-text">
-        <p>
-          Hello! I'm Faisal, an SY BSc IT student
-          interested in computers, programming and technology.
-        </p>
-        <p>
-          My curiosity about how technology works inspired
-          me to explore the world of development.
-        </p>
-        <p>
-          I'm currently building my programming foundation
-          and learning how to turn ideas into real projects.
-        </p>
-      </div>
-
-      <div class="about-card">
-        <h3>My Philosophy</h3>
-        <p>
-          Stay curious. Keep learning. Embrace challenges.
-          Progress matters more than perfection.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="skills">
-  <div class="container">
-    <div class="reveal">
-      <div class="tag">WHAT I'M LEARNING</div>
-      <h2 class="section-title">My <span>Skills.</span></h2>
-      <p class="subtitle">My current learning journey.</p>
-    </div>
-
-    <div class="skills-grid reveal">
-      <div class="skill">
-        <h3>HTML5</h3>
-        <p>Building website structure.</p>
-      </div>
-
-      <div class="skill">
-        <h3>CSS3</h3>
-        <p>Learning styling and layouts.</p>
-      </div>
-
-      <div class="skill">
-        <h3>JavaScript</h3>
-        <p>Exploring interactive websites.</p>
-      </div>
-
-      <div class="skill">
-        <h3>Python</h3>
-        <p>Developing programming fundamentals.</p>
-      </div>
-
-      <div class="skill">
-        <h3>Git & GitHub</h3>
-        <p>Learning version control and publishing.</p>
-      </div>
-
-      <div class="skill">
-        <h3>Problem Solving</h3>
-        <p>Learning to think logically.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="projects">
-  <div class="container">
-    <div class="reveal">
-      <div class="tag">THINGS I'M BUILDING</div>
-      <h2 class="section-title">My <span>Projects.</span></h2>
-      <p class="subtitle">Ideas becoming reality.</p>
-    </div>
-
-    <div class="project-grid reveal">
-      <div class="project">
-        <div class="project-number">PROJECT 01</div>
-        <h3>Personal Portfolio</h3>
-        <p>
-          My first live website, created using HTML,
-          CSS and JavaScript and published with GitHub Pages.
-        </p>
-        <a href="https://mohammadfaisal2008-cell.github.io/faisal-portfolio/"
-          target="_blank">View Live Website ↗</a>
-      </div>
-
-      <div class="project">
-        <div class="project-number">PROJECT 02</div>
-        <h3>Coming Soon</h3>
-        <p>
-          More projects are on the way.
-          I'm learning, experimenting and building.
-        </p>
-        <a href="#contact">Stay Connected ↗</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="journey" id="journey">
-  <div class="container">
-    <div class="reveal">
-      <div class="tag">THE PROCESS</div>
-      <h2 class="section-title">My <span>Journey.</span></h2>
-      <p class="subtitle">Every expert was once a beginner.</p>
-    </div>
-
-    <div class="journey-card reveal">
-      <h3>01 — The Beginning</h3>
-      <p>Started exploring web development and technology.</p>
-    </div>
-
-    <div class="journey-card reveal">
-      <h3>02 — First Website</h3>
-      <p>Built and published my first portfolio using only my phone.</p>
-    </div>
-
-    <div class="journey-card reveal">
-      <h3>03 — What's Next?</h3>
-      <p>Learning more programming and creating new projects.</p>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="container reveal">
-    <div class="contact-box">
-      <div class="tag">LET'S CONNECT</div>
-      <h2 class="section-title">Have an <span>Idea?</span></h2>
-      <p>
-        Interested in technology, learning or collaborating?
-        Let's connect.
-      </p>
-      <a class="btn primary"
-        href="https://github.com/mohammadfaisal2008-cell"
-        target="_blank">
-        Visit My GitHub ↗
-      </a>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <div class="container">
-    © 2026 FAISAL | <span>BEYOND LIMITS.</span>
-    <br>Built with curiosity and determination.
-  </div>
-</footer>
-
-<script>
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
-
-menuBtn.addEventListener("click", () => {
-  const open = navLinks.classList.toggle("active");
-  menuBtn.setAttribute("aria-expanded", open);
-  menuBtn.textContent = open ? "✕" : "☰";
-});
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("active");
-    menuBtn.setAttribute("aria-expanded", "false");
-    menuBtn.textContent = "☰";
-  });
-});
-
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("show");
-      observer.unobserve(entry.target);
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Mohammad Faisal — SY BSc IT student exploring web development, programming and technology.">
+  <meta property="og:title" content="FAISAL | Beyond Limits">
+  <meta property="og:description" content="A personal portfolio by Mohammad Faisal. Curious about technology. Building one project at a time.">
+  <meta property="og:type" content="website">
+  <title>FAISAL | Beyond Limits</title>
+  <style>
+    :root {
+      --bg: #090909;
+      --surface: #111;
+      --surface-2: #171717;
+      --line: rgba(255,255,255,.10);
+      --text: #f5f5f5;
+      --muted: #a2a2a2;
+      --red: #ff2638;
+      --red-dark: #b81727;
+      --max: 1120px;
+      --radius: 18px;
     }
-  });
-}, { threshold: 0.12 });
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7; overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      background: radial-gradient(circle at 82% 12%, rgba(255,38,56,.10), transparent 28%),
+                  radial-gradient(circle at 8% 55%, rgba(255,38,56,.045), transparent 25%);
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    .top-progress { position: fixed; inset: 0 auto auto 0; height: 3px; width: 0; background: var(--red); z-index: 2000; }
+    header {
+      position: fixed; inset: 0 0 auto; z-index: 1000;
+      background: rgba(9,9,9,.82); border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+    nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: 1.18rem; font-weight: 900; letter-spacing: .16em; }
+    .logo span, .accent { color: var(--red); }
+    .nav-links { display: flex; gap: 30px; list-style: none; align-items: center; }
+    .nav-links a { color: #c6c6c6; font-size: .91rem; transition: color .2s; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--red); }
+    .menu-btn { display: none; color: var(--text); border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+    section { padding: 108px 0; }
+    .hero { min-height: 100svh; display: grid; align-items: center; padding-top: 130px; position: relative; }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr .65fr; align-items: center; gap: 50px; }
+    .eyebrow { color: var(--red); font-size: .76rem; font-weight: 800; letter-spacing: .28em; text-transform: uppercase; }
+    h1 { font-size: clamp(3.3rem, 8.7vw, 7.1rem); line-height: .98; letter-spacing: -.065em; margin: 22px 0; font-weight: 950; }
+    h1 span { display: block; color: var(--red); }
+    .role { color: #ddd; font-size: clamp(1.1rem, 2.2vw, 1.55rem); font-weight: 600; }
+    .hero-copy { max-width: 610px; color: var(--muted); margin: 18px 0 30px; font-size: 1.02rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 20px; border: 1px solid var(--line); border-radius: 9px; font-weight: 750; transition: .25s ease; }
+    .btn-primary { background: var(--red); border-color: var(--red); color: white; }
+    .btn:hover { transform: translateY(-3px); border-color: var(--red); box-shadow: 0 12px 30px rgba(255,38,56,.16); }
+    .hero-mark { width: min(100%, 330px); aspect-ratio: 1; justify-self: end; display: grid; place-items: center; position: relative; }
+    .hero-mark::before, .hero-mark::after { content: ""; position: absolute; border: 1px solid rgba(255,38,56,.38); border-radius: 50%; inset: 5%; }
+    .hero-mark::after { inset: 15%; border-style: dashed; animation: spin 35s linear infinite; }
+    .monogram { width: 66%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 28px; background: linear-gradient(145deg,#242424,#101010); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 30px 90px rgba(0,0,0,.55), 0 0 55px rgba(255,38,56,.13); font-size: clamp(4rem, 10vw, 6.5rem); font-weight: 950; letter-spacing: -.1em; }
+    .monogram span { color: var(--red); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .scroll-note { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); color: #777; font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; }
+    .section-head { max-width: 680px; margin-bottom: 42px; }
+    .section-title { font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.1; letter-spacing: -.045em; margin: 12px 0; }
+    .section-sub { color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 24px; }
+    .panel { background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.015)); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; }
+    .about-copy p { color: #b8b8b8; margin: 0 0 15px; }
+    .about-copy p:last-child { margin-bottom: 0; }
+    .fact-list { display: grid; gap: 18px; }
+    .fact { display: flex; justify-content: space-between; gap: 15px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .fact:last-child { border: 0; padding-bottom: 0; }
+    .fact span:first-child { color: var(--muted); }
+    .fact strong { text-align: right; font-size: .95rem; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .skill { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 23px; transition: .25s; }
+    .skill:hover { transform: translateY(-5px); border-color: rgba(255,38,56,.65); }
+    .skill-num { color: var(--red); font-size: .76rem; font-weight: 850; letter-spacing: .15em; }
+    .skill h3 { margin: 9px 0 4px; font-size: 1.1rem; }
+    .skill p { color: var(--muted); font-size: .9rem; }
+    .learning-note { color: #8d8d8d; font-size: .85rem; margin-top: 20px; }
+    .projects { background: #0e0e0e; border-block: 1px solid rgba(255,255,255,.04); }
+    .project-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+    .project { padding: 28px; min-height: 245px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); display: flex; flex-direction: column; transition: .25s; }
+    .project:hover { border-color: rgba(255,38,56,.6); transform: translateY(-4px); }
+    .project-top { display: flex; justify-content: space-between; align-items: center; color: var(--red); font-size: .76rem; font-weight: 800; letter-spacing: .14em; }
+    .project h3 { font-size: 1.4rem; margin: 18px 0 8px; }
+    .project p { color: var(--muted); font-size: .94rem; }
+    .project-link { color: var(--red); font-weight: 750; margin-top: auto; padding-top: 22px; }
+    .journey-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .step { border-top: 2px solid var(--red); background: var(--surface); padding: 22px; border-radius: 0 0 13px 13px; }
+    .step b { color: var(--red); font-size: .8rem; letter-spacing: .14em; }
+    .step h3 { margin: 10px 0 6px; }
+    .step p { color: var(--muted); font-size: .9rem; }
+    .contact-box { text-align: center; padding: clamp(30px,6vw,65px); border: 1px solid rgba(255,38,56,.25); border-radius: 22px; background: radial-gradient(ellipse at 50% 0%, rgba(255,38,56,.13), transparent 60%), #111; }
+    .contact-box .section-sub { max-width: 540px; margin: 0 auto 25px; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: #777; font-size: .85rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .footer-inner strong { color: var(--text); }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    :focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    @media (max-width: 800px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+      .hero-mark { width: 210px; justify-self: start; grid-row: 1; margin-bottom: 10px; }
+      .hero { padding-top: 125px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: repeat(2,1fr); }
+      .journey-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 650px) {
+      .container { width: min(var(--max), calc(100% - 30px)); }
+      nav { min-height: 68px; }
+      .menu-btn { display: inline-block; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 22px 25px 26px; background: #101010; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 18px; }
+      .nav-links.open { display: flex; }
+      section { padding: 78px 0; }
+      .hero { min-height: auto; padding-bottom: 95px; }
+      .hero-mark { width: 165px; }
+      .skills-grid, .project-grid { grid-template-columns: 1fr; }
+      .panel, .project { padding: 23px; }
+      .scroll-note { bottom: 25px; white-space: nowrap; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-progress" id="topProgress" aria-hidden="true"></div>
+  <header>
+    <nav class="container" aria-label="Main navigation">
+      <a class="logo" href="#home" aria-label="Faisal home">FAISAL<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-document.querySelectorAll(".reveal:not(.show)").forEach(el => {
-  observer.observe(el);
-});
-</script>
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">Welcome to my digital world</div>
+          <h1>MOHAMMAD<br><span>FAISAL.</span></h1>
+          <div class="role">SY BSc IT Student <span class="accent">|</span> <span id="typedRole">Aspiring Developer</span></div>
+          <p class="hero-copy">Curious about technology. Passionate about learning. I’m building my programming foundation and turning curiosity into practical projects — one line of code at a time.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+            <a class="btn" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <div class="hero-mark" aria-label="MF monogram">
+          <div class="monogram">M<span>F</span></div>
+        </div>
+      </div>
+      <div class="scroll-note">Scroll to explore ↓</div>
+    </section>
 
-</body>
-</html>
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Get to know me</div>
+          <h2 class="section-title">A little about <span class="accent">me.</span></h2>
+          <p class="section-sub">A student, a curious mind, and a work in progress.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel about-copy reveal">
+            <p>Hello! I’m Mohammad Faisal, an SY BSc IT student at Vidyalankar School of Information Technology, Mumbai.</p>
+            <p>My interest in technology began with a simple question: how does a phone work? That curiosity pushed me to explore computers, programming and web development.</p>
+            <p>I’m at the beginning of my developer journey. I believe in learning the fundamentals, practising consistently and improving through real projects.</p>
+          </div>
+          <div class="panel reveal">
+            <div class="fact-list">
+              <div class="fact"><span>Education</span><strong>SY BSc IT</strong></div>
+              <div class="fact"><span>College</span><strong>VSIT, Mumbai</strong></div>
+              <div class="fact"><span>Focus</span><strong>Web development</strong></div>
+              <div class="fact"><span>Mindset</span><strong>Always learning</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">What I’m learning</div>
+          <h2 class="section-title">My <span class="accent">toolkit.</span></h2>
+          <p class="section-sub">The foundations I’m developing as I grow into software development.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill reveal"><div class="skill-num">01 / STRUCTURE</div><h3>HTML5</h3><p>Creating clear, semantic website structure.</p></article>
+          <article class="skill reveal"><div class="skill-num">02 / DESIGN</div><h3>CSS3</h3><p>Practising layouts, responsive design and styling.</p></article>
+          <article class="skill reveal"><div class="skill-num">03 / INTERACTION</div><h3>JavaScript</h3><p>Learning the basics of interactive web pages.</p></article>
+          <article class="skill reveal"><div class="skill-num">04 / PROGRAMMING</div><h3>Python</h3><p>Building programming and problem-solving fundamentals.</p></article>
+          <article class="skill reveal"><div class="skill-num">05 / WORKFLOW</div><h3>Git & GitHub</h3><p>Practising version control and publishing projects.</p></article>
+          <article class="skill reveal"><div class="skill-num">06 / THINKING</div><h3>Problem Solving</h3><p>Learning to break problems into smaller steps.</p></article>
+        </div>
+        <p class="learning-note reveal">Note: These are learning areas, not claims of professional-level expertise. I’ll update this section as my skills improve.</p>
+      </div>
+    </section>
+
+    <section class="projects" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Selected work</div>
+          <h2 class="section-title">Projects in <span class="accent">progress.</span></h2>
+          <p class="section-sub">A place to document what I build and what I learn along the way.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project reveal">
+            <div class="project-top"><span>PROJECT 01</span><span>01 / 01</span></div>
+            <h3>Faisal — Personal Portfolio</h3>
+            <p>A responsive personal website built with HTML, CSS and JavaScript, then published using GitHub Pages. This is my first live portfolio project.</p>
+            <a class="project-link" href="https://mohammadfaisal2008-cell.github.io/faisal-portfolio/" target="_blank" rel="noopener noreferrer">View live website ↗</a>
+            <a class="project-link" href="https://github.com/mohammadfaisal2008-cell/faisal-portfolio" target="_blank" rel="noopener noreferrer">View source code ↗</a>
+          </article>
+          <article class="project reveal">
+            <div class="project-top"><span>NEXT PROJECT</span><span>COMING SOON</span></div>
+            <h3>More to build</h3>
+            <p>I’m learning the fundamentals and planning my next small project. This space will feature it when it is ready to share.</p>
+            <a class="project-link" href="https://github.com/mohammadfaisal2008-cell" target="_blank" rel="noopener noreferrer">Follow my GitHub ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">The process</div>
+          <h2 class="section-title">Beyond <span class="accent">limits.</span></h2>
+          <p class="section-sub">Every expert was once a beginner. This is my journey so far.</p>
+        </div>
+        <div class="journey-grid">
+          <article class="step reveal"><b>01 — CURIOSITY</b><h3>The beginning</h3><p>A question about how everyday technology works sparked my interest in IT.</p></article>
+          <article class="step reveal"><b>02 — FIRST BUILD</b><h3>My first website</h3><p>Created and published a personal portfolio using HTML, CSS and JavaScript.</p></article>
+          <article class="step reveal"><b>03 — WHAT’S NEXT</b><h3>Keep improving</h3><p>Strengthening programming fundamentals and building more practical projects.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div class="eyebrow">Let’s connect</div>
+          <h2 class="section-title">Let’s build <span class="accent">something.</span></h2>
+          <p class="section-sub">Interested in technology, learning or collaborating on beginner-friendly projects? Find me on GitHub.</p>
+          <a class="btn btn-primary" href="https://github.com/mohammadfaisal2008-cell" target="_blank" rel="noopener noreferrer">Visit my GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> <strong>FAISAL</strong> — <span class="accent">BEYOND LIMITS.</span></span>
+      <span>Built with curiosity & determination.</span>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      menuBtn.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+      menuBtn.textContent = isOpen ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "Open navigation");
+        menuBtn.textContent = "☰";
+      });
+    });
+
+    // Reveal sections as they enter the screen
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(item => revealObserver.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add("visible"));
+    }
+
+    // Reading progress bar
+    const progress = document.getElementById("topProgress");
+    function updateProgress() {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      progress.style.width = percent + "%";
+    }
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+
+    // Small rotating role text
+    const roleText = document.getElementById("typedRole");
+    const roles = ["Aspiring Developer", "Technology Enthusiast", "Lifelong Learner"];
+    let roleIndex = 0;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+ 
