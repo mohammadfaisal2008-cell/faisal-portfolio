@@ -257,16 +257,61 @@
       </div>
     </section>
 
-    <section id="contact">
-      <div class="container">
-        <div class="contact-box reveal">
-          <div class="eyebrow">Let’s connect</div>
-          <h2 class="section-title">Let’s build <span class="accent">something.</span></h2>
-          <p class="section-sub">Interested in technology, learning or collaborating on beginner-friendly projects? Find me on GitHub.</p>
-          <a class="btn btn-primary" href="https://github.com/mohammadfaisal2008-cell" target="_blank" rel="noopener noreferrer">Visit my GitHub ↗</a>
-        </div>
+    
+<section id="contact">
+  <div class="container">
+    <div class="contact-box reveal">
+      <div class="eyebrow">LET'S CONNECT</div>
+
+      <h2 class="section-title">
+        Let's build <span class="accent">something.</span>
+      </h2>
+
+      <p class="section-sub">
+        Have an opportunity, idea or project?
+        Feel free to connect with me.
+      </p>
+
+      <div class="actions" style="justify-content:center;">
+
+        
+
+<a class="btn btn-primary"
+   href="https://mail.google.com/mail/?view=cm&fs=1&to=khanmohammadfaisal2008@gmail.com"
+   target="_blank"
+   rel="noopener noreferrer">
+  ✉ Email Me
+</a>
+
+
+<button class="btn"
+        type="button"
+        onclick="navigator.clipboard.writeText('khanmohammadfaisal2008@gmail.com').then(() => this.textContent = 'Copied!')">
+  Copy Email
+</button>
+
+
+        <a class="btn"
+           href="https://github.com/mohammadfaisal2008-cell"
+           target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+
+        <a class="btn"
+           href="https://www.linkedin.com/in/mohammad-faisal-khan-785110373/"
+           target="_blank" rel="noopener noreferrer">
+          LinkedIn ↗
+        </a>
+
       </div>
-    </section>
+
+      <p class="learning-note">
+        Email: khanmohammadfaisal2008@gmail.com
+      </p>
+    </div>
+  </div>
+</section>
+
   </main>
 
   <footer>
@@ -310,33 +355,4 @@
       }, { threshold: 0.12 });
       revealItems.forEach(item => revealObserver.observe(item));
     } else {
-      revealItems.forEach(item => item.classList.add("visible"));
-    }
-
-    // Reading progress bar
-    const progress = document.getElementById("topProgress");
-    function updateProgress() {
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
-      progress.style.width = percent + "%";
-    }
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    updateProgress();
-
-    // Small rotating role text
-    const roleText = document.getElementById("typedRole");
-    const roles = ["Aspiring Developer", "Technology Enthusiast", "Lifelong Learner"];
-    let roleIndex = 0;
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  setInterval(() => {
-    roleIndex = (roleIndex + 1) % roles.length;
-    roleText.textContent = roles[roleIndex];
-  }, 2200);
-}
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-</script>
-</body>
-</html>
-
+      revealItems.forEach(item => item.
