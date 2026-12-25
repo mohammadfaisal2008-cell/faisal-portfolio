@@ -15,7 +15,6 @@
 :root {
   --bg:#090909;
   --surface:#111;
-  --surface2:#171717;
   --line:rgba(255,255,255,.10);
   --text:#f5f5f5;
   --muted:#a2a2a2;
@@ -46,72 +45,49 @@ a{color:inherit;text-decoration:none}
 button{font:inherit}
 .container{width:min(var(--max),calc(100% - 40px));margin:auto}
 .top-progress{
-  position:fixed;
-  top:0;left:0;
+  position:fixed;top:0;left:0;
   height:3px;width:0;
-  background:var(--red);
-  z-index:2000;
+  background:var(--red);z-index:2000;
 }
 header{
-  position:fixed;
-  inset:0 0 auto;
-  z-index:1000;
+  position:fixed;inset:0 0 auto;z-index:1000;
   background:rgba(9,9,9,.86);
   border-bottom:1px solid var(--line);
   backdrop-filter:blur(18px);
 }
 nav{
   min-height:76px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
+  display:flex;align-items:center;justify-content:space-between;
 }
 .logo{font-size:1.18rem;font-weight:900;letter-spacing:.16em}
 .logo span,.accent{color:var(--red)}
 .nav-links{
-  display:flex;
-  gap:30px;
-  list-style:none;
-  align-items:center;
+  display:flex;gap:30px;list-style:none;align-items:center;
 }
 .nav-links a{color:#c6c6c6;font-size:.91rem;transition:.2s}
 .nav-links a:hover{color:var(--red)}
 .menu-btn{
-  display:none;
-  color:var(--text);
-  border:1px solid var(--line);
-  background:var(--surface);
-  border-radius:10px;
-  padding:8px 12px;
-  cursor:pointer;
+  display:none;color:var(--text);
+  border:1px solid var(--line);background:var(--surface);
+  border-radius:10px;padding:8px 12px;cursor:pointer;
 }
 section{padding:108px 0}
 .hero{
-  min-height:100svh;
-  display:grid;
-  align-items:center;
-  padding-top:130px;
-  position:relative;
+  min-height:100svh;display:grid;align-items:center;
+  padding-top:130px;position:relative;
 }
 .hero-grid{
-  display:grid;
-  grid-template-columns:1.35fr .65fr;
-  align-items:center;
-  gap:50px;
+  display:grid;grid-template-columns:1.35fr .65fr;
+  align-items:center;gap:50px;
 }
 .eyebrow{
-  color:var(--red);
-  font-size:.76rem;
-  font-weight:800;
-  letter-spacing:.28em;
-  text-transform:uppercase;
+  color:var(--red);font-size:.76rem;font-weight:800;
+  letter-spacing:.28em;text-transform:uppercase;
 }
 h1{
   font-size:clamp(3.3rem,8.7vw,7.1rem);
-  line-height:.98;
-  letter-spacing:-.065em;
-  margin:22px 0;
-  font-weight:950;
+  line-height:.98;letter-spacing:-.065em;
+  margin:22px 0;font-weight:950;
 }
 h1 span{display:block;color:var(--red)}
 .role{
@@ -120,118 +96,78 @@ h1 span{display:block;color:var(--red)}
   font-weight:600;
 }
 .hero-copy{
-  max-width:610px;
-  color:var(--muted);
-  margin:18px 0 30px;
-  font-size:1.02rem;
+  max-width:610px;color:var(--muted);
+  margin:18px 0 30px;font-size:1.02rem;
 }
 .actions{display:flex;flex-wrap:wrap;gap:13px}
 .btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  padding:12px 20px;
-  border:1px solid var(--line);
-  border-radius:9px;
-  font-weight:750;
-  transition:.25s;
-  cursor:pointer;
-  color:var(--text);
-  background:transparent;
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:9px;padding:12px 20px;border:1px solid var(--line);
+  border-radius:9px;font-weight:750;transition:.25s;
+  cursor:pointer;color:var(--text);background:transparent;
 }
 .btn-primary{background:var(--red);border-color:var(--red);color:white}
 .btn:hover{
-  transform:translateY(-3px);
-  border-color:var(--red);
+  transform:translateY(-3px);border-color:var(--red);
   box-shadow:0 12px 30px rgba(255,38,56,.16);
 }
 .hero-mark{
-  width:min(100%,330px);
-  aspect-ratio:1;
-  justify-self:end;
-  display:grid;
-  place-items:center;
-  position:relative;
+  width:min(100%,330px);aspect-ratio:1;
+  justify-self:end;display:grid;place-items:center;position:relative;
 }
 .hero-mark::before,.hero-mark::after{
-  content:"";
-  position:absolute;
+  content:"";position:absolute;
   border:1px solid rgba(255,38,56,.38);
-  border-radius:50%;
-  inset:5%;
+  border-radius:50%;inset:5%;
 }
 .hero-mark::after{
-  inset:15%;
-  border-style:dashed;
+  inset:15%;border-style:dashed;
   animation:spin 35s linear infinite;
 }
 .monogram{
-  width:66%;
-  aspect-ratio:1;
-  display:grid;
-  place-items:center;
-  border-radius:28px;
-  background:linear-gradient(145deg,#242424,#101010);
+  width:66%;aspect-ratio:1;display:grid;place-items:center;
+  border-radius:28px;background:linear-gradient(145deg,#242424,#101010);
   border:1px solid rgba(255,255,255,.14);
   box-shadow:0 30px 90px rgba(0,0,0,.55),0 0 55px rgba(255,38,56,.13);
   font-size:clamp(4rem,10vw,6.5rem);
-  font-weight:950;
-  letter-spacing:-.1em;
+  font-weight:950;letter-spacing:-.1em;
 }
 .monogram span{color:var(--red)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .scroll-note{
-  position:absolute;
-  bottom:28px;
-  left:50%;
-  transform:translateX(-50%);
-  color:#777;
-  font-size:.72rem;
-  letter-spacing:.22em;
-  text-transform:uppercase;
+  position:absolute;bottom:28px;left:50%;
+  transform:translateX(-50%);color:#777;
+  font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
 }
 .section-head{max-width:680px;margin-bottom:42px}
 .section-title{
   font-size:clamp(2.1rem,5vw,3.4rem);
-  line-height:1.1;
-  letter-spacing:-.045em;
-  margin:12px 0;
+  line-height:1.1;letter-spacing:-.045em;margin:12px 0;
 }
 .section-sub{color:var(--muted)}
 .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
 .panel{
   background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  padding:30px;
+  border:1px solid var(--line);border-radius:var(--radius);padding:30px;
 }
 .about-copy p{color:#b8b8b8;margin-bottom:15px}
 .about-copy p:last-child{margin-bottom:0}
 .fact-list{display:grid;gap:18px}
 .fact{
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-  padding-bottom:14px;
-  border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:15px;
+  padding-bottom:14px;border-bottom:1px solid var(--line);
 }
 .fact:last-child{border:0;padding-bottom:0}
 .fact span:first-child{color:var(--muted)}
 .fact strong{text-align:right;font-size:.95rem}
 .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .skill{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:23px;
-  transition:.25s;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:23px;transition:.25s;
 }
 .skill:hover{transform:translateY(-5px);border-color:rgba(255,38,56,.65)}
 .skill-num{
-  color:var(--red);
-  font-size:.76rem;
-  font-weight:850;
+  color:var(--red);font-size:.76rem;font-weight:850;
   letter-spacing:.15em;
 }
 .skill h3{margin:9px 0 4px;font-size:1.1rem}
@@ -243,48 +179,34 @@ h1 span{display:block;color:var(--red)}
 }
 .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .project{
-  padding:28px;
-  min-height:270px;
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  display:flex;
-  flex-direction:column;
-  transition:.25s;
+  padding:28px;min-height:270px;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);display:flex;
+  flex-direction:column;transition:.25s;
 }
 .project:hover{border-color:rgba(255,38,56,.6);transform:translateY(-4px)}
 .project-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  color:var(--red);
-  font-size:.76rem;
-  font-weight:800;
-  letter-spacing:.12em;
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;color:var(--red);font-size:.76rem;
+  font-weight:800;letter-spacing:.12em;
 }
 .project h3{font-size:1.4rem;margin:18px 0 8px}
 .project p{color:var(--muted);font-size:.94rem}
 .project-link{
-  color:var(--red);
-  font-weight:750;
-  margin-top:auto;
-  padding-top:22px;
+  color:var(--red);font-weight:750;
+  margin-top:auto;padding-top:22px;
 }
 .project-link + .project-link{margin-top:0;padding-top:10px}
 .journey-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .step{
-  border-top:2px solid var(--red);
-  background:var(--surface);
-  padding:22px;
-  border-radius:0 0 13px 13px;
+  border-top:2px solid var(--red);background:var(--surface);
+  padding:22px;border-radius:0 0 13px 13px;
 }
 .step b{color:var(--red);font-size:.8rem;letter-spacing:.14em}
 .step h3{margin:10px 0 6px}
 .step p{color:var(--muted);font-size:.9rem}
 .contact-box{
-  text-align:center;
-  padding:clamp(30px,6vw,65px);
+  text-align:center;padding:clamp(30px,6vw,65px);
   border:1px solid rgba(255,38,56,.25);
   border-radius:22px;
   background:radial-gradient(ellipse at 50% 0%,rgba(255,38,56,.13),transparent 60%),#111;
@@ -294,8 +216,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#777;font-size:.85r
 .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 .footer-inner strong{color:var(--text)}
 .reveal{
-  opacity:0;
-  transform:translateY(22px);
+  opacity:0;transform:translateY(22px);
   transition:opacity .65s ease,transform .65s ease;
 }
 .reveal.visible{opacity:1;transform:translateY(0)}
@@ -321,15 +242,10 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#777;font-size:.85r
   nav{min-height:68px}
   .menu-btn{display:inline-block}
   .nav-links{
-    display:none;
-    position:absolute;
-    top:68px;left:0;right:0;
-    padding:22px 25px 26px;
-    background:#101010;
+    display:none;position:absolute;top:68px;left:0;right:0;
+    padding:22px 25px 26px;background:#101010;
     border-bottom:1px solid var(--line);
-    flex-direction:column;
-    align-items:flex-start;
-    gap:18px;
+    flex-direction:column;align-items:flex-start;gap:18px;
   }
   .nav-links.open{display:flex}
   section{padding:78px 0}
@@ -365,7 +281,6 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#777;font-size:.85r
 
 <main>
 
-<!-- HOME -->
 <section class="hero" id="home">
 <div class="container hero-grid">
   <div class="hero-content">
@@ -392,7 +307,6 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#777;font-size:.85r
 <div class="scroll-note">Scroll to explore ↓</div>
 </section>
 
-<!-- ABOUT -->
 <section id="about">
 <div class="container">
   <div class="section-head reveal">
@@ -418,7 +332,6 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#777;font-size:.85r
 </div>
 </section>
 
-<!-- SKILLS -->
 <section id="skills">
 <div class="container">
   <div class="section-head reveal">
@@ -438,7 +351,6 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#777;font-size:.85r
 </div>
 </section>
 
-<!-- PROJECTS -->
 <section class="projects" id="projects">
 <div class="container">
   <div class="section-head reveal">
@@ -453,8 +365,18 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#777;font-size:.85r
       <div class="project-top"><span>PROJECT 01</span><span>VERSION 6.0</span></div>
       <h3>Faisal Calculator</h3>
       <p>An advanced scientific calculator built with HTML, CSS and JavaScript. Features include scientific calculations, DEG/RAD modes, memory, calculation history, 2D graph plotting, 3D surface visualization, equation solving, unit conversion and currency conversion.</p>
-      <a class="project-link" href="https://mohammadfaisal2008-cell.github.io/-faisal-calculator/" target="_blank" rel="noopener noreferrer">Live Calculator ↗</a>
-      <a class="project-link" href="https://github.com/mohammadfaisal2008-cell/-faisal-calculator" target="_blank" rel="noopener noreferrer">View source code ↗</a>
+
+      <!-- Calculator opens in the SAME TAB -->
+      <a class="project-link"
+         href="https://mohammadfaisal2008-cell.github.io/-faisal-calculator/">
+         Live Calculator ↗
+      </a>
+
+      <a class="project-link"
+         href="https://github.com/mohammadfaisal2008-cell/-faisal-calculator"
+         target="_blank" rel="noopener noreferrer">
+         View source code ↗
+      </a>
     </article>
 
     <article class="project reveal">
@@ -476,7 +398,6 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#777;font-size:.85r
 </div>
 </section>
 
-<!-- JOURNEY -->
 <section id="journey">
 <div class="container">
   <div class="section-head reveal">
@@ -492,7 +413,6 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#777;font-size:.85r
 </div>
 </section>
 
-<!-- CONTACT -->
 <section id="contact">
 <div class="container">
   <div class="contact-box reveal">
@@ -500,7 +420,9 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#777;font-size:.85r
     <h2 class="section-title">Let's build <span class="accent">something.</span></h2>
     <p class="section-sub">Have an opportunity, idea or project? Feel free to connect with me.</p>
     <div class="actions" style="justify-content:center">
-      <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=khanmohammadfaisal2008@gmail.com" target="_blank" rel="noopener noreferrer">✉ Email Me</a>
+      <a class="btn btn-primary"
+         href="https://mail.google.com/mail/?view=cm&fs=1&to=khanmohammadfaisal2008@gmail.com"
+         target="_blank" rel="noopener noreferrer">✉ Email Me</a>
       <button class="btn" id="copyEmailBtn" type="button">Copy Email</button>
       <a class="btn" href="https://github.com/mohammadfaisal2008-cell" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       <a class="btn" href="https://www.linkedin.com/in/mohammad-faisal-khan-785110373/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
@@ -512,7 +434,6 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#777;font-size:.85r
 
 </main>
 
-<!-- FOOTER -->
 <footer>
 <div class="container footer-inner">
   <span>© <span id="year"></span> <strong>FAISAL</strong> — <span class="accent">BEYOND LIMITS.</span></span>
